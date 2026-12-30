@@ -1,0 +1,16 @@
+[Unit]
+Description=Unihedron SQM-LE MQTT Publisher
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+EnvironmentFile=/etc/default/sqm-le
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /usr/local/bin/sqm-le-tcp2mqtt.py $OPTS
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

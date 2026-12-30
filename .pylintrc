@@ -1,0 +1,4 @@
+[MAIN]
+# The package and command names are public: SQMLE, sqm-le-tcp2mqtt
+module-rgx=(SQMLE|sqm-le-tcp2mqtt|[a-z_][a-z0-9_]*)$
+
